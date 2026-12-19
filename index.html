@@ -1,0 +1,2309 @@
+html
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>《史記》與「四史」互動教學學習單｜國二國文課堂專版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="[suspicious link removed]" rel="stylesheet">
+  <script src="[suspicious link removed]"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Additional accessible tinted containers & shadows */
+      --pink-soft: #fde8f4;
+      --grape-soft: #f2ebfb;
+      --sky-soft: #e0f5fc;
+      --tangerine-soft: #fff1df;
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --error-soft: #fee2e2;
+      --focus: var(--primary);
+
+      /* Fonts (Non-Latin primary listed first) */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-tangerine: 0 4px 16px rgb(217 106 0 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) + classroom zoom factor */
+      --ws-scale: 1;
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-grape {
+      background: var(--grape-soft);
+      color: var(--secondary);
+    }
+    .badge-sky {
+      background: var(--sky-soft);
+      color: var(--on-surface);
+    }
+    .badge-tangerine {
+      background: var(--tangerine-soft);
+      color: var(--on-surface);
+    }
+    .badge-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Progress Summary Card inside Hero */
+    .hero-status-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .status-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .status-figure {
+      font-size: 1.65rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .progress-track {
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .status-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons (Pills everywhere) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-outline:hover { background: var(--surface-container); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+    }
+    .btn-quiet:hover { background: var(--pink-soft); }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Stage Navigation + Global Classroom Toolbar */
+    .classroom-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .tab-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tab-stage-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .tab-count {
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tab-title {
+      font-weight: 800;
+      font-size: var(--body-size);
+      line-height: 1.3;
+    }
+
+    /* Per-page Toolbar (Font Magnifier + Reveal Controls) */
+    .controls-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 2px dashed var(--outline-variant);
+    }
+    .zoom-control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .zoom-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .zoom-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-pill:hover { transform: var(--pop-scale); background: var(--surface-container-low); }
+    .zoom-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .stage-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Scalable Worksheet Workspace */
+    .stage-workspace {
+      font-size: calc(var(--body-size) * var(--ws-scale));
+      line-height: 1.72;
+    }
+    .stage-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: stageEnter var(--dur-long) var(--ease-bounce);
+    }
+    .stage-panel.active {
+      display: grid;
+    }
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stage Banner inside each page (includes local zoom reminder) */
+    .stage-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .stage-banner-text h2 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: calc(var(--headline-size) * (0.85 + var(--ws-scale) * 0.15));
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .stage-banner-text h2 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .stage-banner-text p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92em;
+    }
+    .quick-zoom-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .quick-zoom-readout {
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Cards (Sticker tinted shadows rotation) */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-tangerine { box-shadow: var(--shadow-tangerine); }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: calc(var(--headline-size) * (0.8 + var(--ws-scale) * 0.2));
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .card-title em { font-style: normal; color: var(--primary); }
+
+    /* Worksheet Items & Interactive Blanks */
+    .ws-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ws-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .ws-item-title {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-right: var(--space-xs);
+    }
+
+    .ws-blank {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 2px var(--space-md);
+      margin: 2px var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-size: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .ws-blank:hover {
+      transform: var(--pop-scale);
+      background: var(--pink-soft);
+      box-shadow: var(--shadow-pink);
+    }
+    .ws-blank[data-revealed="true"] {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .ws-blank[data-revealed="true"].blank-grape {
+      border-color: var(--secondary);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .ws-blank .blank-hint {
+      font-size: 0.78em;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    /* Stage 1 Alias Quiz Stickers */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sticker-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 64px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .sticker-choice:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-grape);
+    }
+    .sticker-choice.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-sky);
+    }
+    .sticker-choice.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .choice-feedback {
+      font-size: 0.82em;
+      font-weight: 700;
+    }
+
+    /* Stage 2: Volume Distribution Lollipop Bar */
+    .vol-bar-track {
+      display: flex;
+      height: 28px;
+      padding: 4px;
+      gap: 4px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+    }
+    .vol-seg {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .vol-seg:hover { transform: scaleY(1.15); }
+    .vol-seg-1 { width: 9.2%; background: var(--data-1); }
+    .vol-seg-2 { width: 7.7%; background: var(--data-3); }
+    .vol-seg-3 { width: 6.2%; background: var(--data-4); }
+    .vol-seg-4 { width: 23.1%; background: var(--data-2); }
+    .vol-seg-5 { width: 53.8%; background: var(--on-surface); }
+
+    .vol-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .vol-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-size: 0.88em;
+      font-weight: 700;
+    }
+    .vol-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    .dot-1 { background: var(--data-1); }
+    .dot-2 { background: var(--data-3); }
+    .dot-3 { background: var(--data-4); }
+    .dot-4 { background: var(--data-2); }
+    .dot-5 { background: var(--on-surface); }
+
+    /* Stage 2 & 4 Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    .ws-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      font-size: inherit;
+    }
+    .ws-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 800;
+      text-align: left;
+      padding: var(--space-md);
+    }
+    .ws-table th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .ws-table th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .ws-table td {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      vertical-align: middle;
+    }
+    .ws-table tr td:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .ws-table tr td:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .num-cell {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Stage 2 Folder Sorting Game */
+    .sort-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sort-card {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .sort-card:hover { transform: var(--pop-scale); box-shadow: var(--shadow-grape); }
+    .sort-card.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .sort-card.sorted {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .folder-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      min-height: 140px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .folder-box:hover {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+    }
+    .folder-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      color: var(--secondary);
+    }
+    .folder-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .folder-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+    .sort-feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--sky-soft);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .sort-feedback-banner.is-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .sort-feedback-banner.is-success {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Stage 3 Achievements & Dual Value */
+    .trio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trio-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .trio-tile.tile-pink { background: var(--pink-soft); }
+    .trio-tile.tile-grape { background: var(--grape-soft); }
+    .trio-tile.tile-sky { background: var(--sky-soft); }
+
+    .quote-callout {
+      background: var(--tangerine-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+    }
+
+    .poll-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .poll-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .poll-result {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-size: 0.92em;
+      display: none;
+    }
+    .poll-result.visible { display: block; }
+
+    /* Stage 4 Four Histories Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .histories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .history-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .history-card.card-han { box-shadow: var(--shadow-sky); }
+    .history-card.card-houhan { box-shadow: var(--shadow-grape); }
+    .history-card.card-sanguo { box-shadow: var(--shadow-tangerine); }
+    .history-card.is-dimmed { opacity: 0.32; }
+    .history-card.is-hidden { display: none; }
+
+    .history-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .history-row.highlight-dim {
+      background: var(--pink-soft);
+    }
+    .history-row-label {
+      display: block;
+      font-size: 0.82em;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    /* Stage 4 Thinking Questions */
+    .think-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .think-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .think-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .think-q {
+      margin: 0;
+      font-weight: 800;
+      flex: 1 1 260px;
+    }
+    .think-answer {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-grape);
+    }
+    .think-answer.open { display: block; }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+    }
+
+    @media (max-width: 820px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .tabs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-panel { padding: var(--space-lg); }
+      .card { padding: var(--space-lg); }
+      .tabs-row { grid-template-columns: 1fr; }
+      .stage-banner { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-panel">
+      <div>
+        <div class="hero-kicker-row">
+          <span class="badge"><i data-lucide="sparkles" aria-hidden="true"></i> 國二國文互動學習單</span>
+          <span class="badge badge-grape"><i data-lucide="book-open" aria-hidden="true"></i> 課堂即時投影專用</span>
+        </div>
+        <h1 class="display">《史記》與<em>四史</em>探索任務</h1>
+        <p class="hero-lede">
+          依循《史記學習單》設計四道闖關分頁。老師可隨時點擊空白貼紙揭曉答案，並使用上方「字體放大器」讓後排同學也能看得一清二楚！
+        </p>
+      </div>
+      <div class="hero-status-box">
+        <div class="status-top">
+          <span class="status-label">學習單總揭曉進度</span>
+          <span class="status-figure" id="total-progress-text">0 / 0 格</span>
+        </div>
+        <div class="progress-track" aria-label="學習單總揭曉進度條">
+          <div class="progress-fill" id="total-progress-bar"></div>
+        </div>
+        <div class="status-actions">
+          <span class="status-hint" id="save-status-hint">點擊任意空白格即可揭曉或隱藏</span>
+          <button type="button" class="btn btn-quiet btn-sm" id="btn-reset-all" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> 全部重設
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Classroom Control Bar: 4 Stage Tabs + Font Magnifier + Stage Reveal Actions -->
+    <nav class="classroom-bar" aria-label="關卡分頁與課堂控制列">
+      <div class="tabs-row" role="tablist" aria-label="四個學習關卡">
+        <button type="button" class="tab-btn" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" onclick="switchStage(1)">
+          <span class="tab-top">
+            <span class="tab-stage-num">第一關</span>
+            <span class="tab-count" id="count-stage-1">0/0</span>
+          </span>
+          <span class="tab-title">《史記》基本檔案與命名之謎</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" onclick="switchStage(2)">
+          <span class="tab-top">
+            <span class="tab-stage-num">第二關</span>
+            <span class="tab-count" id="count-stage-2">0/0</span>
+          </span>
+          <span class="tab-title">五大資料夾體例分類</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" onclick="switchStage(3)">
+          <span class="tab-top">
+            <span class="tab-stage-num">第三關</span>
+            <span class="tab-count" id="count-stage-3">0/0</span>
+          </span>
+          <span class="tab-title">《史記》成就與雙重價值</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" onclick="switchStage(4)">
+          <span class="tab-top">
+            <span class="tab-stage-num">第四關</span>
+            <span class="tab-count" id="count-stage-4">0/0</span>
+          </span>
+          <span class="tab-title">四史家族比較與思考題</span>
+        </button>
+      </div>
+
+      <div class="controls-strip">
+        <div class="zoom-control-group">
+          <span class="zoom-label"><i data-lucide="zoom-in" aria-hidden="true"></i> 後排清晰字體放大：</span>
+          <div class="segmented" role="group" aria-label="字體大小調整">
+            <button type="button" class="zoom-pill" onclick="stepZoom(-0.15)" aria-label="縮小字體">A-</button>
+            <button type="button" class="zoom-pill active" data-zoom="1" onclick="setZoom(1)">標準 100%</button>
+            <button type="button" class="zoom-pill" data-zoom="1.2" onclick="setZoom(1.2)">加大 120%</button>
+            <button type="button" class="zoom-pill" data-zoom="1.4" onclick="setZoom(1.4)">後排 140%</button>
+            <button type="button" class="zoom-pill" data-zoom="1.6" onclick="setZoom(1.6)">特大 160%</button>
+            <button type="button" class="zoom-pill" onclick="stepZoom(0.15)" aria-label="放大字體">A+</button>
+          </div>
+        </div>
+
+        <div class="stage-actions-group">
+          <button type="button" class="btn btn-primary btn-sm" onclick="revealCurrentStage()">
+            <i data-lucide="eye" aria-hidden="true"></i> 揭曉本關全部答案
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="hideCurrentStage()">
+            <i data-lucide="eye-off" aria-hidden="true"></i> 隱藏本關答案
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Scalable Workspace -->
+    <main class="stage-workspace" id="stage-workspace">
+
+      <!-- ==================== 第一關 ==================== -->
+      <section class="stage-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="stage-banner">
+          <div class="stage-banner-text">
+            <h2>第一關：《史記》<em>基本檔案</em>與命名之謎</h2>
+            <p>認識中國第一部紀傳體通史的編寫體例、時間跨度、寫作宗旨與書名演變。</p>
+          </div>
+          <div class="quick-zoom-mini" aria-label="本頁字體快速縮放">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepZoom(-0.15)">字體縮小</button>
+            <span class="quick-zoom-readout" data-zoom-readout>100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepZoom(0.15)">字體放大</button>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">《史記》基本檔案</h3>
+              <span class="badge">學習單第 1–3 點</span>
+            </div>
+            <ul class="ws-list">
+              <li class="ws-item">
+                <span class="ws-item-title">1. 主題：</span>
+                是第一部以寫
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_1" data-answer="人物" data-hint="點我看對象" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ① 點擊揭曉 】</span>
+                </button>
+                為中心的
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_2" data-answer="紀傳" data-hint="史書體裁" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ② 點擊揭曉 】</span>
+                </button>
+                體史書。
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">2. 記事時間：</span>
+                記載從
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_3" data-answer="黃帝" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ③ 傳說始祖 】</span>
+                </button>
+                時代到
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_4" data-answer="漢武帝（太初年間）" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ④ 西漢皇帝 】</span>
+                </button>
+                ，課本記約三千年（史實約二千五百餘年）的歷史 →
+                <button type="button" class="ws-blank blank-grape" data-stage="1" data-id="s1_5" data-answer="通史" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑤ 史書類型 】</span>
+                </button>
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">3. 編排方式：</span>
+                以描寫
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_6" data-answer="人物生平" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑥ 誰為主？ 】</span>
+                </button>
+                為主，
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_7" data-answer="年代先後" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑦ 誰為輔？ 】</span>
+                </button>
+                為輔，按照朝代和年代順序記載歷史事件。
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">※ 編寫目的：</span>
+                西漢司馬遷編寫《史記》的宗旨：「究天人之際，通古今之變，成
+                <button type="button" class="ws-blank blank-grape" data-stage="1" data-id="s1_8" data-answer="一家之言" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑧ 四字目標 】</span>
+                </button>
+                。」
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">※ 篇幅與立場：</span>
+                全書共
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_9" data-answer="一百三十" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑨ 總卷數 】</span>
+                </button>
+                卷（五十二萬餘字），屬於
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_10" data-answer="私修" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑩ 官修／私修 】</span>
+                </button>
+                史書。
+              </li>
+            </ul>
+          </article>
+
+          <article class="card card-sky">
+            <div class="card-header">
+              <h3 class="card-title">《史記》<em>命名</em>之謎</h3>
+              <span class="badge badge-sky">學習單第 5 點</span>
+            </div>
+            <ul class="ws-list">
+              <li class="ws-item">
+                <span class="ws-item-title">5. 原有四種名稱：</span>
+                《史記》最初並沒有固定書名，漢代人有以下四種稱呼：<br>
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_11" data-answer="《太史公書》" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑪ 原名一 】</span>
+                </button>
+                、
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_12" data-answer="《太史公記》" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑫ 原名二 】</span>
+                </button>
+                、
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_13" data-answer="《太史公傳》" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑬ 原名三 】</span>
+                </button>
+                、
+                <button type="button" class="ws-blank" data-stage="1" data-id="s1_14" data-answer="《太史記》" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑭ 原名四 】</span>
+                </button>
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">定名演變：</span>
+                「史記」原本是中國古代史書的
+                <button type="button" class="ws-blank blank-grape" data-stage="1" data-id="s1_15" data-answer="通稱" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑮ 通稱／專稱 】</span>
+                </button>
+                ，直到
+                <button type="button" class="ws-blank blank-grape" data-stage="1" data-id="s1_16" data-answer="魏晉時期" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑯ 哪個時代？ 】</span>
+                </button>
+                （三國魏晉之後）才有人專稱司馬遷所著為《史記》，並以之定名。
+              </li>
+            </ul>
+
+            <div class="card-header" style="margin-top: var(--space-sm);">
+              <h4 class="card-title" style="font-size: 1.05em;">課堂快篩：請選出《史記》原本的四種稱呼</h4>
+              <span class="badge badge-grape" id="alias-quiz-score">已找出 0 / 4 個</span>
+            </div>
+            <div class="chip-grid" id="alias-quiz-grid">
+              <button type="button" class="sticker-choice" data-alias="太史公書" data-valid="true" onclick="checkAliasChoice(this)">
+                <span>《太史公書》</span>
+                <span class="choice-feedback">點擊檢測</span>
+              </button>
+              <button type="button" class="sticker-choice" data-alias="漢書" data-valid="false" onclick="checkAliasChoice(this)">
+                <span>《漢書》</span>
+                <span class="choice-feedback">點擊檢測</span>
+              </button>
+              <button type="button" class="sticker-choice" data-alias="太史公記" data-valid="true" onclick="checkAliasChoice(this)">
+                <span>《太史公記》</span>
+                <span class="choice-feedback">點擊檢測</span>
+              </button>
+              <button type="button" class="sticker-choice" data-alias="太史公傳" data-valid="true" onclick="checkAliasChoice(this)">
+                <span>《太史公傳》</span>
+                <span class="choice-feedback">點擊檢測</span>
+              </button>
+              <button type="button" class="sticker-choice" data-alias="後漢書" data-valid="false" onclick="checkAliasChoice(this)">
+                <span>《後漢書》</span>
+                <span class="choice-feedback">點擊檢測</span>
+              </button>
+              <button type="button" class="sticker-choice" data-alias="太史記" data-valid="true" onclick="checkAliasChoice(this)">
+                <span>《太史記》</span>
+                <span class="choice-feedback">點擊檢測</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 第二關 ==================== -->
+      <section class="stage-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+        <div class="stage-banner">
+          <div class="stage-banner-text">
+            <h2>第二關：五大資料夾<em>體例</em>分類</h2>
+            <p>拆解《史記》130 卷的五種體例，認識「本紀、表、書、世家、列傳」各自負責紀錄什麼內容！</p>
+          </div>
+          <div class="quick-zoom-mini" aria-label="本頁字體快速縮放">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepZoom(-0.15)">字體縮小</button>
+            <span class="quick-zoom-readout" data-zoom-readout>100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepZoom(0.15)">字體放大</button>
+          </div>
+        </div>
+
+        <!-- 130 卷結構比例圖 -->
+        <article class="card card-grape">
+          <div class="card-header">
+            <h3 class="card-title">《史記》全書 130 卷篇數比例</h3>
+            <span class="badge badge-grape">人物傳記共 112 卷（超過 86%）</span>
+          </div>
+          <div class="vol-bar-track" aria-label="史記五大體例卷數比例條">
+            <div class="vol-seg vol-seg-1" title="本紀 12 卷"></div>
+            <div class="vol-seg vol-seg-2" title="表 10 卷"></div>
+            <div class="vol-seg vol-seg-3" title="書 8 卷"></div>
+            <div class="vol-seg vol-seg-4" title="世家 30 卷"></div>
+            <div class="vol-seg vol-seg-5" title="列傳 70 卷"></div>
+          </div>
+          <div class="vol-legend">
+            <span class="vol-pill"><span class="vol-dot dot-1" aria-hidden="true"></span> 本紀 12 卷</span>
+            <span class="vol-pill"><span class="vol-dot dot-2" aria-hidden="true"></span> 表 10 卷</span>
+            <span class="vol-pill"><span class="vol-dot dot-3" aria-hidden="true"></span> 書 8 卷</span>
+            <span class="vol-pill"><span class="vol-dot dot-4" aria-hidden="true"></span> 世家 30 卷</span>
+            <span class="vol-pill"><span class="vol-dot dot-5" aria-hidden="true"></span> 列傳 70 卷</span>
+          </div>
+        </article>
+
+        <!-- 學習單第 4 點表格 -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">學習單五大體例總表（第 4 點）</h3>
+            <span class="badge">點擊空白處揭曉「類別」與「記（　）」</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ws-table">
+              <thead>
+                <tr>
+                  <th>類別</th>
+                  <th>卷數</th>
+                  <th>內容說明</th>
+                  <th>代表例子</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <button type="button" class="ws-blank" data-stage="2" data-id="s2_1" data-answer="本紀" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ① 類別 】</span>
+                    </button>
+                  </td>
+                  <td class="num-cell">12 卷</td>
+                  <td>
+                    記（
+                    <button type="button" class="ws-blank blank-grape" data-stage="2" data-id="s2_2" data-answer="帝王" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ② 對象 】</span>
+                    </button>
+                    ）：記載歷代王朝的興衰及重大歷史事件。
+                  </td>
+                  <td>《秦始皇本紀》、《項羽本紀》、《呂太后本紀》</td>
+                </tr>
+                <tr>
+                  <td>
+                    <button type="button" class="ws-blank" data-stage="2" data-id="s2_3" data-answer="表" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ③ 類別 】</span>
+                    </button>
+                  </td>
+                  <td class="num-cell">10 卷</td>
+                  <td>將複雜的史事，用表格形式，提綱挈領，排比列舉。</td>
+                  <td>《三代世表》、《十二諸侯年表》、《六國年表》</td>
+                </tr>
+                <tr>
+                  <td>
+                    <button type="button" class="ws-blank" data-stage="2" data-id="s2_4" data-answer="書" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ④ 類別 】</span>
+                    </button>
+                  </td>
+                  <td class="num-cell">8 卷</td>
+                  <td>
+                    記（
+                    <button type="button" class="ws-blank blank-grape" data-stage="2" data-id="s2_5" data-answer="制度" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ⑤ 內容 】</span>
+                    </button>
+                    ）：相當於各類專題史，記述社會、政治、經濟、禮樂、天文曆法、水利等方面制度與情況。
+                  </td>
+                  <td>《禮書》、《樂書》、《律書》、《曆書》</td>
+                </tr>
+                <tr>
+                  <td>
+                    <button type="button" class="ws-blank" data-stage="2" data-id="s2_6" data-answer="世家" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ⑥ 類別 】</span>
+                    </button>
+                  </td>
+                  <td class="num-cell">30 卷</td>
+                  <td>
+                    記（
+                    <button type="button" class="ws-blank blank-grape" data-stage="2" data-id="s2_7" data-answer="諸侯" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ⑦ 對象 】</span>
+                    </button>
+                    ）：記載自周代以來封爵建國而傳世的諸侯國況。
+                  </td>
+                  <td>《陳涉世家》、《孔子世家》、《留侯世家》</td>
+                </tr>
+                <tr>
+                  <td>
+                    <button type="button" class="ws-blank" data-stage="2" data-id="s2_8" data-answer="列傳" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ⑧ 類別 】</span>
+                    </button>
+                  </td>
+                  <td class="num-cell">70 卷</td>
+                  <td>
+                    記（
+                    <button type="button" class="ws-blank blank-grape" data-stage="2" data-id="s2_9" data-answer="人物" onclick="toggleBlank(this)">
+                      <span class="blank-hint">【 ⑨ 對象 】</span>
+                    </button>
+                    ）：含公卿將相和社會各階層代表人物，即人物傳記。
+                  </td>
+                  <td>《李斯列傳》、《酷吏列傳》、《張釋之馮唐列傳》</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 互動資料夾分類遊戲 -->
+        <article class="card card-sky">
+          <div class="card-header">
+            <h3 class="card-title">互動挑戰：五大資料夾歸檔（含四大<em>破例</em>！）</h3>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="autoCompleteSort()">一鍵示範歸檔</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetSortGame()">重設分類</button>
+            </div>
+          </div>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            操作方式：先點選下方一張<strong>「篇目貼紙」</strong>，再點選它應該放進去的<strong>「體例資料夾」</strong>！
+          </p>
+          <div class="sort-pool" id="sort-pool"></div>
+          <div class="sort-feedback-banner" id="sort-feedback">請點選上方任一張篇目貼紙開始分類！</div>
+          <div class="folders-grid" id="folders-grid"></div>
+        </article>
+      </section>
+
+      <!-- ==================== 第三關 ==================== -->
+      <section class="stage-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+        <div class="stage-banner">
+          <div class="stage-banner-text">
+            <h2>第三關：《史記》成就與<em>雙重</em>價值</h2>
+            <p>探究為什麼《史記》能同時站上「史學」與「文學」兩座高峰，成為後世經典。</p>
+          </div>
+          <div class="quick-zoom-mini" aria-label="本頁字體快速縮放">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepZoom(-0.15)">字體縮小</button>
+            <span class="quick-zoom-readout" data-zoom-readout>100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepZoom(0.15)">字體放大</button>
+          </div>
+        </div>
+
+        <!-- 三大之祖 -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">《史記》三大「<em>之祖</em>」成就</h3>
+            <span class="badge">學習單第 6 點</span>
+          </div>
+          <div class="trio-grid">
+            <div class="trio-tile tile-pink">
+              <span class="badge">成就 (1)</span>
+              <div>
+                <button type="button" class="ws-blank" data-stage="3" data-id="s3_1" data-answer="紀傳體" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ① 之祖 】</span>
+                </button>
+                之祖
+              </div>
+              <p style="margin: 0; font-size: 0.9em; color: var(--on-surface-variant);">首創以人物傳記為中心撰寫歷史，後代正史皆沿用此體例。</p>
+            </div>
+            <div class="trio-tile tile-sky">
+              <span class="badge badge-sky">成就 (2)</span>
+              <div>
+                <button type="button" class="ws-blank" data-stage="3" data-id="s3_2" data-answer="通史" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ② 之祖 】</span>
+                </button>
+                之祖
+              </div>
+              <p style="margin: 0; font-size: 0.9em; color: var(--on-surface-variant);">貫穿自黃帝至漢武帝，不限單一朝代。</p>
+            </div>
+            <div class="trio-tile tile-grape">
+              <span class="badge badge-grape">成就 (3)</span>
+              <div>
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_3" data-answer="正史" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ③ 之祖 】</span>
+                </button>
+                之祖（第一部正史）
+              </div>
+              <p style="margin: 0; font-size: 0.9em; color: var(--on-surface-variant);">亦開創中國
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_4" data-answer="傳記文學" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ④ 文學類別 】</span>
+                </button>
+                的先河。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 文學 vs 史學 雙重價值 -->
+        <div class="card-grid-2">
+          <article class="card card-tangerine">
+            <div class="card-header">
+              <h3 class="card-title">【一】<em>文學</em>方面價值</h3>
+              <span class="badge badge-tangerine">文史大宗師</span>
+            </div>
+            <ul class="ws-list">
+              <li class="ws-item">
+                <span class="ws-item-title">(1) 散文典範：</span>
+                為史書「紀傳體」之祖，文章風格「
+                <button type="button" class="ws-blank" data-stage="3" data-id="s3_5" data-answer="雄深雅健" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑤ 四字風格 】</span>
+                </button>
+                」，善敘事理，推為古代
+                <button type="button" class="ws-blank" data-stage="3" data-id="s3_6" data-answer="散文" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑥ 文體 】</span>
+                </button>
+                典範，也為後世小說、戲曲提供豐富題材。
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">(2) 人物塑造：</span>
+                以人物為主的寫作法，善於透過具體事件與人物對話，塑造不少鮮明的
+                <button type="button" class="ws-blank" data-stage="3" data-id="s3_7" data-answer="人物形象" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑦ 四字填空 】</span>
+                </button>
+                ，對後代文學影響深遠。
+              </li>
+            </ul>
+            <div class="quote-callout">
+              近代作家魯迅盛讚《史記》為：「
+              <button type="button" class="ws-blank" data-stage="3" data-id="s3_8" data-answer="史家之絕唱，無韻之離騷" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑧ 經典十字名言 】</span>
+              </button>
+              」
+            </div>
+          </article>
+
+          <article class="card card-grape">
+            <div class="card-header">
+              <h3 class="card-title">【二】<em>史學</em>方面價值</h3>
+              <span class="badge badge-grape">求實批判精神</span>
+            </div>
+            <ul class="ws-list">
+              <li class="ws-item">
+                <span class="ws-item-title">(1) 正史之首：</span>
+                為正史之首，是中國史學上一部劃時代的歷史著作；《史記》也是
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_9" data-answer="前四史" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑨ 合稱（亦屬二十四史） 】</span>
+                </button>
+                之一。
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">(2) 求實精神：</span>
+                司馬遷秉持「
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_10" data-answer="不虛美、不隱惡" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑩ 六字精神 】</span>
+                </button>
+                」的求實態度與批判精神，故後世譽之為「
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_11" data-answer="實錄" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑪ 兩字評價 】</span>
+                </button>
+                」。
+              </li>
+              <li class="ws-item">
+                <span class="ws-item-title">(3) 首創體式：</span>
+                首創「
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_12" data-answer="論贊" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑫ 評論形式 】</span>
+                </button>
+                」形式（在各篇末以「
+                <button type="button" class="ws-blank blank-grape" data-stage="3" data-id="s3_13" data-answer="太史公曰" onclick="toggleBlank(this)">
+                  <span class="blank-hint">【 ⑬ 開頭四字 】</span>
+                </button>
+                」表達評論），以表現史家褒貶評論之意。
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 課堂即時辨析 -->
+        <article class="card card-sky">
+          <div class="card-header">
+            <h3 class="card-title">課堂快問快答：這是「文學價值」還是「史學價值」？</h3>
+            <span class="badge badge-sky">舉手搶答區</span>
+          </div>
+          <div class="ws-list">
+            <div class="poll-item">
+              <span><strong>題目 1：</strong>篇末總是用「太史公曰」寫一段評論，表達對歷史人物的褒貶見解。</span>
+              <div class="poll-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="answerPoll(this, false, 'hist', '正確！這是「論贊」形式，屬於史學方面的創舉。')">文學價值</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="answerPoll(this, true, 'hist', '答對了！「太史公曰」首創論贊體式，讓史家能於客觀敘事後表達褒貶，屬於史學價值。')">史學價值</button>
+              </div>
+              <div class="poll-result"></div>
+            </div>
+            <div class="poll-item">
+              <span><strong>題目 2：</strong>《張釋之執法》透過君臣對話與神態（如「良久」），生動呈現人物性格。</span>
+              <div class="poll-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="answerPoll(this, true, 'lit', '答對了！善用對話與細節塑造鮮明人物形象，是《史記》極高文學價值的展現。')">文學價值</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="answerPoll(this, false, 'lit', '再想想看！對話與性格刻畫屬於人物塑造與散文藝術，主要是文學價值喔。')">史學價值</button>
+              </div>
+              <div class="poll-result"></div>
+            </div>
+            <div class="poll-item">
+              <span><strong>題目 3：</strong>寫作態度「不虛美、不隱惡」，連漢武帝的過失也據實記錄，被稱作「實錄」。</span>
+              <div class="poll-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="answerPoll(this, false, 'hist', '提示：「實錄」強調的是不造假、不隱瞞事實的寫史態度，屬於史學價值。')">文學價值</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="answerPoll(this, true, 'hist', '完全正確！求實態度與批判精神使《史記》成為後世史家的楷模，屬於史學價值。')">史學價值</button>
+              </div>
+              <div class="poll-result"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== 第四關 ==================== -->
+      <section class="stage-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+        <div class="stage-banner">
+          <div class="stage-banner-text">
+            <h2>第四關：<em>四史</em>家族比較與思考題</h2>
+            <p>認識並稱「前四史」的四部經典正史，比較它們的作者、年代、體例變化，並展開課堂思辨！</p>
+          </div>
+          <div class="quick-zoom-mini" aria-label="本頁字體快速縮放">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepZoom(-0.15)">字體縮小</button>
+            <span class="quick-zoom-readout" data-zoom-readout>100%</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepZoom(0.15)">字體放大</button>
+          </div>
+        </div>
+
+        <!-- 四史成員填空 -->
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">認識「<em>四史</em>」家族成員</h3>
+            <span class="badge">學習單※四史</span>
+          </div>
+          <div class="ws-item">
+            <span class="ws-item-title">※ 四史（前四史）：</span>
+            <button type="button" class="ws-blank" data-stage="4" data-id="s4_1" data-answer="《史記》" onclick="toggleBlank(this)">
+              <span class="blank-hint">【 ① 第一部 】</span>
+            </button>
+            、
+            <button type="button" class="ws-blank" data-stage="4" data-id="s4_2" data-answer="《漢書》" onclick="toggleBlank(this)">
+              <span class="blank-hint">【 ② 第二部 】</span>
+            </button>
+            、
+            <button type="button" class="ws-blank" data-stage="4" data-id="s4_3" data-answer="《後漢書》" onclick="toggleBlank(this)">
+              <span class="blank-hint">【 ③ 第三部 】</span>
+            </button>
+            、
+            <button type="button" class="ws-blank" data-stage="4" data-id="s4_4" data-answer="《三國志》" onclick="toggleBlank(this)">
+              <span class="blank-hint">【 ④ 第四部 】</span>
+            </button>
+          </div>
+
+          <!-- 課堂聚焦篩選列 -->
+          <div class="filter-bar" role="group" aria-label="四史比較聚焦篩選">
+            <span style="font-weight: 800; color: var(--secondary);">投影聚焦比較：</span>
+            <button type="button" class="btn btn-secondary btn-sm filter-btn" data-filter="all" onclick="filterHistories('all')">顯示四史全部</button>
+            <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="shihan" onclick="filterHistories('shihan')">並稱「史漢」（史記 vs. 漢書）</button>
+            <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="form" onclick="filterHistories('form')">聚焦「體例演變」（世家・書・表去哪了？）</button>
+          </div>
+        </article>
+
+        <!-- 四史家族詳細比較卡片網格（字體放大時依然不破版） -->
+        <div class="histories-grid" id="histories-grid">
+          <!-- 1. 史記 -->
+          <article class="history-card" data-book="shiji">
+            <div class="card-header">
+              <h3 class="card-title">1.《史記》</h3>
+              <span class="badge">紀傳體通史之祖</span>
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">作者</span>
+              西漢 <strong>司馬遷</strong>（私修）
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">記事年代</span>
+              黃帝至漢武帝太初年間（約二千五百～三千年史事）
+            </div>
+            <div class="history-row" data-dim="form">
+              <span class="history-row-label">體例</span>
+              十二本紀、十表、八書、三十世家、七十列傳（共 130 卷），首創紀傳體與通史體例。
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">價值與特色</span>
+              文章雄深雅健、善敘事理，與《漢書》並稱「史漢」（馬班、遷固）。
+            </div>
+          </article>
+
+          <!-- 2. 漢書 -->
+          <article class="history-card card-han" data-book="hanshu">
+            <div class="card-header">
+              <h3 class="card-title">2.《漢書》</h3>
+              <span class="badge badge-sky">紀傳體斷代史之祖</span>
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">作者</span>
+              東漢
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_5" data-answer="班固" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑤ 主要作者 】</span>
+              </button>
+              及班彪、班昭、馬續（四人接力完成，官修）
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">記事年代</span>
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_6" data-answer="西漢（漢高祖～王莽之誅）" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑥ 起訖時代 】</span>
+              </button>
+              ，共二二九年史事
+            </div>
+            <div class="history-row" data-dim="form">
+              <span class="history-row-label">體例與演變</span>
+              1. 共有本紀、列傳、表、志等體例（原書百卷，部分版本分拆計一二○卷）。<br>
+              2. 多沿用《史記》，但將「
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_7" data-answer="世家" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑦ 併入者 】</span>
+              </button>
+              」併入「
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_8" data-answer="列傳" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑧ 歸入何處 】</span>
+              </button>
+              」，改「
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_9" data-answer="書" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑨ 原名稱 】</span>
+              </button>
+              」為「
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_10" data-answer="志" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑩ 新名稱 】</span>
+              </button>
+              」。專寫西漢一代史事，是
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_11" data-answer="斷代史" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑪ 史書體例 】</span>
+              </button>
+              之祖。
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">價值與特色</span>
+              文字精鍊，敘事詳密，與《史記》齊名，並稱「
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_12" data-answer="史漢" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑫ 兩字並稱 】</span>
+              </button>
+              」。
+            </div>
+          </article>
+
+          <!-- 3. 後漢書 -->
+          <article class="history-card card-houhan" data-book="houhanshu">
+            <div class="card-header">
+              <h3 class="card-title">3.《後漢書》</h3>
+              <span class="badge badge-grape">正史無「表」之始</span>
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">作者</span>
+              南朝（劉宋）
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_13" data-answer="范曄" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑬ 作者姓名 】</span>
+              </button>
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">記事年代</span>
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_14" data-answer="東漢" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑭ 哪個朝代？ 】</span>
+              </button>
+              光武帝到獻帝的史事
+            </div>
+            <div class="history-row" data-dim="form">
+              <span class="history-row-label">體例與演變</span>
+              本紀、志、列傳，無「
+              <button type="button" class="ws-blank blank-grape" data-stage="4" data-id="s4_15" data-answer="表" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑮ 省略哪一體？ 】</span>
+              </button>
+              」（＊自《後漢書》開始，正史無〈表〉）。
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">價值與特色</span>
+              文字優美精鍊，史實豐富。唐代劉知幾評論此書：「簡而且周，疏而不漏」。
+            </div>
+          </article>
+
+          <!-- 4. 三國志 -->
+          <article class="history-card card-sanguo" data-book="sanguozhi">
+            <div class="card-header">
+              <h3 class="card-title">4.《三國志》</h3>
+              <span class="badge badge-tangerine">三國時期斷代史</span>
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">作者</span>
+              晉朝（西晉）
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_16" data-answer="陳壽" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑯ 作者姓名 】</span>
+              </button>
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">記事年代</span>
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_17" data-answer="三國時期（曹魏黃初～西晉太康）" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑰ 哪個時代？ 】</span>
+              </button>
+            </div>
+            <div class="history-row" data-dim="form">
+              <span class="history-row-label">體例與立場</span>
+              紀傳體斷代史。以
+              <button type="button" class="ws-blank" data-stage="4" data-id="s4_18" data-answer="魏（曹魏）" onclick="toggleBlank(this)">
+                <span class="blank-hint">【 ⑱ 誰為正統？ 】</span>
+              </button>
+              為正統（僅魏志有紀、列傳，蜀志、吳志只有列傳；無志、無表）。
+            </div>
+            <div class="history-row">
+              <span class="history-row-label">價值與特色</span>
+              敘事極簡略，後經南朝裴松之作注，補入大量史料，使內容更為宏富。
+            </div>
+          </article>
+        </div>
+
+        <!-- 思考題專區 -->
+        <article class="card card-grape">
+          <div class="card-header">
+            <h3 class="card-title">課堂思辨<em>思考題</em>（點擊按鈕揭曉參考思路）</h3>
+            <span class="badge badge-grape">小組討論區</span>
+          </div>
+          <div class="think-list">
+            <div class="think-card">
+              <div class="think-head">
+                <p class="think-q">思考題 1：從《史記》到《漢書》，為什麼班固要從「通史」改寫為「斷代史」，並把「世家」併入「列傳」？</p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleThink(this, 'think-1')">揭曉參考思路</button>
+              </div>
+              <div class="think-answer" id="think-1">
+                <strong>參考思路：</strong><br>
+                ① 西漢之後改行郡縣制，已不再像周代有眾多傳世分封諸侯國，「世家」體例失去時代基礎，因此併入「列傳」。<br>
+                ② 《漢書》專注完整記錄西漢一代（229 年）興衰，讓單一朝代的政治與典章制度更詳密集中，成為後代正史「一朝一史（斷代史）」的標準寫法。
+              </div>
+            </div>
+
+            <div class="think-card">
+              <div class="think-head">
+                <p class="think-q">思考題 2：《史記》有四大著名「破例」（項羽、呂后入〈本紀〉；孔子、陳涉入〈世家〉），這反映出司馬遷什麼樣的寫史標準？</p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleThink(this, 'think-2')">揭曉參考思路</button>
+              </div>
+              <div class="think-answer" id="think-2">
+                <strong>參考思路：</strong><br>
+                司馬遷看重歷史人物的<strong>「實際影響力與歷史貢獻」</strong>，而不是只看官方頭銜！項羽、呂后雖非名義上的正式皇帝，但「在權不在位」，實際號令天下；陳涉雖是農民，卻率先推翻暴秦；孔子雖無爵位，卻是影響中華文化千年的聖賢。這正體現了《史記》「成一家之言」的史識。
+              </div>
+            </div>
+
+            <div class="think-card">
+              <div class="think-head">
+                <p class="think-q">思考題 3：《三國志》以「曹魏」為正統（只有魏國稱「本紀」，蜀、吳只寫「列傳」），這和作者陳壽的身分背景有什麼關係？</p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleThink(this, 'think-3')">揭曉參考思路</button>
+              </div>
+              <div class="think-answer" id="think-3">
+                <strong>參考思路：</strong><br>
+                陳壽是西晉官員，而西晉政權是經由曹魏「禪讓」而建立的。如果承認曹魏為正統，就能證明西晉繼承了合法天命。這提醒我們閱讀任何歷史書籍時，都要留意<strong>「寫作時代與作者立場」</strong>對史料編排的影響！
+              </div>
+            </div>
+
+            <div class="think-card">
+              <div class="think-head">
+                <p class="think-q">思考題 4：《史記》先用「不虛美、不隱惡」的筆法客觀記述故事，最後再用「太史公曰」表達個人評論。這種寫作方式對我們今天有什麼啟發？</p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleThink(this, 'think-4')">揭曉參考思路</button>
+              </div>
+              <div class="think-answer" id="think-4">
+                <strong>參考思路：</strong><br>
+                這就像現代新聞報導與專欄寫作中的<strong>「事實與觀點分離」</strong>！先用具體事件與人物對話把事情原貌說清楚（實錄），讓讀者自行判斷，最後再另闢一段（太史公曰）提出史家的深度觀點，文章既公正又更有說服力。
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="footer-note">
+      資料來源：國中二年級國文《史記學習單》、國文課本與《史記》及「四史」文史整理資料。本頁面僅聚焦《史記》與「四史」體例知識，未含司馬遷個人生平事蹟。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SORT_CARDS = [
+      { id: `c1`, label: `《秦始皇本紀》`, target: `benji`, note: `記載秦始皇統一六國與帝王政事，屬「本紀」。` },
+      { id: `c2`, label: `《項羽本紀》（破例）`, target: `benji`, note: `破例入本紀！項羽雖非皇帝，但秦漢之際掌握實權（在權不在位）。` },
+      { id: `c3`, label: `《呂太后本紀》（破例）`, target: `benji`, note: `破例入本紀！呂后臨朝掌權，實質掌握漢初最高政權。` },
+      { id: `c4`, label: `《十二諸侯年表》`, target: `biao`, note: `用表格提綱挈領排列各國大事年代，屬「表」。` },
+      { id: `c5`, label: `《禮書》・《河渠書》`, target: `shu`, note: `專題記錄禮樂典章與水利經濟制度，屬「書」。` },
+      { id: `c6`, label: `《孔子世家》（破例）`, target: `shijia`, note: `破例入世家！孔子為平民學者，但德行學說影響萬世，故視同諸侯尊崇。` },
+      { id: `c7`, label: `《陳涉世家》（破例）`, target: `shijia`, note: `破例入世家！陳涉起義首事亡秦，對歷史轉折影響重大。` },
+      { id: `c8`, label: `《張釋之馮唐列傳》・《李斯列傳》`, target: `liezhuan`, note: `記載公卿大臣與各階層代表人物事蹟，屬「列傳」。` }
+    ];
+
+    const FOLDERS = [
+      { key: `benji`, title: `本紀（12 卷）`, desc: `記帝王與天下政權興衰` },
+      { key: `biao`, title: `表（10 卷）`, desc: `表格排比年代與爵位` },
+      { key: `shu`, title: `書（8 卷）`, desc: `記典章與各類專題制度` },
+      { key: `shijia`, title: `世家（30 卷）`, desc: `記諸侯與影響深遠家系` },
+      { key: `liezhuan`, title: `列傳（70 卷）`, desc: `記公卿將相及各階層人物` }
+    ];
+
+    let appState = {
+      activeStage: 1,
+      wsScale: 1,
+      revealedIds: [],
+      aliasChoices: {},
+      sortedMap: {},
+      selectedSortId: null,
+      historyFilter: `all`,
+      openThinks: []
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function applyZoomUI() {
+      const workspace = document.getElementById('stage-workspace');
+      if (workspace) {
+        workspace.style.setProperty('--ws-scale', String(appState.wsScale));
+      }
+      const pct = Math.round(appState.wsScale * 100) + `%`;
+      const readouts = document.querySelectorAll('[data-zoom-readout]');
+      readouts.forEach(function(el) {
+        el.textContent = pct;
+      });
+      const pills = document.querySelectorAll('.zoom-pill[data-zoom]');
+      pills.forEach(function(btn) {
+        const val = parseFloat(btn.dataset.zoom || `1`);
+        if (Math.abs(val - appState.wsScale) < 0.03) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function setZoom(scale) {
+      const clamped = Math.min(1.75, Math.max(0.85, Math.round(scale * 100) / 100));
+      appState.wsScale = clamped;
+      applyZoomUI();
+      saveState();
+    }
+
+    function stepZoom(delta) {
+      setZoom(appState.wsScale + delta);
+    }
+
+    function switchStage(stageNum) {
+      appState.activeStage = stageNum;
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById(`tab-` + i);
+        const panel = document.getElementById(`panel-` + i);
+        const isTarget = (i === stageNum);
+        if (tab) tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        if (panel) {
+          if (isTarget) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        }
+      }
+      saveState();
+    }
+
+    function renderBlankElement(btn, revealed) {
+      if (!btn) return;
+      const answer = btn.dataset.answer || ``;
+      const hint = btn.dataset.hint || `點擊揭曉`;
+      if (revealed) {
+        btn.setAttribute('data-revealed', 'true');
+        btn.innerHTML = `<span>` + answer + `</span>`;
+      } else {
+        btn.setAttribute('data-revealed', 'false');
+        btn.innerHTML = `<span class="blank-hint">` + hint + `</span>`;
+      }
+    }
+
+    function updateProgressCounters() {
+      const allBlanks = document.querySelectorAll('.ws-blank');
+      let total = allBlanks.length;
+      let totalRevealed = 0;
+
+      for (let s = 1; s <= 4; s++) {
+        const stageBlanks = document.querySelectorAll(`.ws-blank[data-stage="` + s + `"]`);
+        let stageRev = 0;
+        stageBlanks.forEach(function(b) {
+          if (appState.revealedIds.indexOf(b.dataset.id) !== -1) {
+            stageRev++;
+          }
+        });
+        totalRevealed += stageRev;
+        const badge = document.getElementById(`count-stage-` + s);
+        if (badge) badge.textContent = stageRev + `/` + stageBlanks.length;
+      }
+
+      const txt = document.getElementById('total-progress-text');
+      if (txt) txt.textContent = totalRevealed + ` / ` + total + ` 格`;
+
+      const bar = document.getElementById('total-progress-bar');
+      if (bar) {
+        const pct = total > 0 ? Math.round((totalRevealed / total) * 100) : 0;
+        bar.style.width = pct + `%`;
+      }
+    }
+
+    function syncAllBlanksFromState() {
+      const allBlanks = document.querySelectorAll('.ws-blank');
+      allBlanks.forEach(function(btn) {
+        if (!btn.dataset.hint) {
+          const span = btn.querySelector('.blank-hint');
+          btn.dataset.hint = span ? span.textContent : `點擊揭曉`;
+        }
+        const isRev = appState.revealedIds.indexOf(btn.dataset.id) !== -1;
+        renderBlankElement(btn, isRev);
+      });
+      updateProgressCounters();
+    }
+
+    function toggleBlank(btn) {
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (!id) return;
+      const idx = appState.revealedIds.indexOf(id);
+      if (idx === -1) {
+        appState.revealedIds.push(id);
+        renderBlankElement(btn, true);
+      } else {
+        appState.revealedIds.splice(idx, 1);
+        renderBlankElement(btn, false);
+      }
+      updateProgressCounters();
+      saveState();
+    }
+
+    function revealCurrentStage() {
+      const stageBlanks = document.querySelectorAll(`.ws-blank[data-stage="` + appState.activeStage + `"]`);
+      stageBlanks.forEach(function(btn) {
+        const id = btn.dataset.id;
+        if (id && appState.revealedIds.indexOf(id) === -1) {
+          appState.revealedIds.push(id);
+        }
+        renderBlankElement(btn, true);
+      });
+      updateProgressCounters();
+      saveState();
+    }
+
+    function hideCurrentStage() {
+      const stageBlanks = document.querySelectorAll(`.ws-blank[data-stage="` + appState.activeStage + `"]`);
+      stageBlanks.forEach(function(btn) {
+        const id = btn.dataset.id;
+        const idx = appState.revealedIds.indexOf(id);
+        if (idx !== -1) {
+          appState.revealedIds.splice(idx, 1);
+        }
+        renderBlankElement(btn, false);
+      });
+      updateProgressCounters();
+      saveState();
+    }
+
+    function checkAliasChoice(btn) {
+      if (!btn) return;
+      const key = btn.dataset.alias;
+      if (!key) return;
+      appState.aliasChoices[key] = true;
+      applyAliasChoicesUI();
+      saveState();
+    }
+
+    function applyAliasChoicesUI() {
+      const buttons = document.querySelectorAll('#alias-quiz-grid .sticker-choice');
+      let foundCorrect = 0;
+      buttons.forEach(function(btn) {
+        const key = btn.dataset.alias;
+        const isValid = btn.dataset.valid === 'true';
+        const fb = btn.querySelector('.choice-feedback');
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (appState.aliasChoices[key]) {
+          if (isValid) {
+            btn.classList.add('is-correct');
+            if (fb) fb.textContent = `✓ 正確！原有稱呼`;
+            foundCorrect++;
+          } else {
+            btn.classList.add('is-wrong');
+            if (fb) fb.textContent = `✗ 這是別部正史喔`;
+          }
+        } else {
+          if (fb) fb.textContent = `點擊檢測`;
+        }
+      });
+      const scoreEl = document.getElementById('alias-quiz-score');
+      if (scoreEl) scoreEl.textContent = `已找出 ` + foundCorrect + ` / 4 個`;
+    }
+
+    function selectSortCard(cardId) {
+      if (appState.sortedMap[cardId]) return;
+      appState.selectedSortId = (appState.selectedSortId === cardId) ? null : cardId;
+      renderSortGame();
+    }
+
+    function placeIntoFolder(folderKey) {
+      const fb = document.getElementById('sort-feedback');
+      if (!appState.selectedSortId) {
+        if (fb) {
+          fb.className = 'sort-feedback-banner is-error';
+          fb.textContent = `請先點選上方的一張「篇目貼紙」，再點選資料夾喔！`;
+        }
+        return;
+      }
+      const card = SORT_CARDS.find(function(c) { return c.id === appState.selectedSortId; });
+      if (!card) return;
+
+      if (card.target === folderKey) {
+        appState.sortedMap[card.id] = folderKey;
+        appState.selectedSortId = null;
+        renderSortGame();
+        if (fb) {
+          fb.className = 'sort-feedback-banner is-success';
+          fb.textContent = `歸檔正確！` + card.label + `：` + card.note;
+        }
+        saveState();
+      } else {
+        const targetFolder = FOLDERS.find(function(f) { return f.key === folderKey; });
+        const fTitle = targetFolder ? targetFolder.title : `此資料夾`;
+        if (fb) {
+          fb.className = 'sort-feedback-banner is-error';
+          fb.textContent = `再想想看喔！` + card.label + ` 不屬於 ` + fTitle + `，想想看它記錄的是帝王、制度、表格、諸侯還是人物？`;
+        }
+      }
+    }
+
+    function autoCompleteSort() {
+      SORT_CARDS.forEach(function(c) {
+        appState.sortedMap[c.id] = c.target;
+      });
+      appState.selectedSortId = null;
+      renderSortGame();
+      const fb = document.getElementById('sort-feedback');
+      if (fb) {
+        fb.className = 'sort-feedback-banner is-success';
+        fb.textContent = `已全部示範歸檔完成！特別注意《項羽本紀》《呂太后本紀》與《孔子世家》《陳涉世家》四大破例。`;
+      }
+      saveState();
+    }
+
+    function resetSortGame() {
+      appState.sortedMap = {};
+      appState.selectedSortId = null;
+      renderSortGame();
+      const fb = document.getElementById('sort-feedback');
+      if (fb) {
+        fb.className = 'sort-feedback-banner';
+        fb.textContent = `已重設分類！請點選上方任一張篇目貼紙開始分類。`;
+      }
+      saveState();
+    }
+
+    function renderSortGame() {
+      const pool = document.getElementById('sort-pool');
+      const grid = document.getElementById('folders-grid');
+      if (!pool || !grid) return;
+
+      pool.innerHTML = ``;
+      SORT_CARDS.forEach(function(card) {
+        const isSorted = Boolean(appState.sortedMap[card.id]);
+        if (isSorted) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sort-card' + (appState.selectedSortId === card.id ? ' selected' : '');
+        btn.textContent = card.label;
+        btn.onclick = function() { selectSortCard(card.id); };
+        pool.appendChild(btn);
+      });
+
+      if (pool.children.length === 0) {
+        const doneBadge = document.createElement('span');
+        doneBadge.className = 'badge badge-positive';
+        doneBadge.textContent = `太棒了！8 篇經典都已成功歸檔完成！`;
+        pool.appendChild(doneBadge);
+      }
+
+      grid.innerHTML = ``;
+      FOLDERS.forEach(function(folder) {
+        const box = document.createElement('button');
+        box.type = 'button';
+        box.className = 'folder-box';
+        box.onclick = function() { placeIntoFolder(folder.key); };
+
+        const itemsInFolder = SORT_CARDS.filter(function(c) {
+          return appState.sortedMap[c.id] === folder.key;
+        });
+
+        let chipsHtml = ``;
+        itemsInFolder.forEach(function(item) {
+          chipsHtml += `<span class="folder-chip" title="` + item.note + `">` + item.label + `</span>`;
+        });
+
+        box.innerHTML = `
+          <div class="folder-head">
+            <span>` + folder.title + `</span>
+            <span class="badge badge-sky">` + itemsInFolder.length + `</span>
+          </div>
+          <div style="font-size: 0.85em; color: var(--on-surface-variant);">` + folder.desc + `</div>
+          <div class="folder-items">` + chipsHtml + `</div>
+        `;
+        grid.appendChild(box);
+      });
+    }
+
+    function answerPoll(btn, isCorrect, category, message) {
+      if (!btn) return;
+      const item = btn.closest('.poll-item');
+      if (!item) return;
+      const res = item.querySelector('.poll-result');
+      if (!res) return;
+      res.classList.add('visible');
+      res.style.color = isCorrect ? 'var(--positive)' : 'var(--error)';
+      res.style.background = isCorrect ? 'var(--positive-soft)' : 'var(--error-soft)';
+      res.textContent = message;
+    }
+
+    function filterHistories(mode) {
+      appState.historyFilter = mode;
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach(function(b) {
+        if (b.dataset.filter === mode) {
+          b.className = 'btn btn-secondary btn-sm filter-btn';
+        } else {
+          b.className = 'btn btn-outline btn-sm filter-btn';
+        }
+      });
+
+      const cards = document.querySelectorAll('#histories-grid .history-card');
+      cards.forEach(function(card) {
+        card.classList.remove('is-dimmed', 'is-hidden');
+        const book = card.dataset.book;
+        const formRows = card.querySelectorAll('[data-dim="form"]');
+        formRows.forEach(function(r) { r.classList.remove('highlight-dim'); });
+
+        if (mode === 'shihan') {
+          if (book !== 'shiji' && book !== 'hanshu') {
+            card.classList.add('is-dimmed');
+          }
+        } else if (mode === 'form') {
+          formRows.forEach(function(r) { r.classList.add('highlight-dim'); });
+        }
+      });
+      saveState();
+    }
+
+    function toggleThink(btn, targetId) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      if (btn) {
+        btn.textContent = isOpen ? `收合參考思路` : `揭曉參考思路`;
+      }
+      const idx = appState.openThinks.indexOf(targetId);
+      if (isOpen && idx === -1) {
+        appState.openThinks.push(targetId);
+      } else if (!isOpen && idx !== -1) {
+        appState.openThinks.splice(idx, 1);
+      }
+      saveState();
+    }
+
+    function applyOpenThinksUI() {
+      appState.openThinks.forEach(function(id) {
+        const box = document.getElementById(id);
+        if (box) {
+          box.classList.add('open');
+          const card = box.closest('.think-card');
+          if (card) {
+            const btn = card.querySelector('button');
+            if (btn) btn.textContent = `收合參考思路`;
+          }
+        }
+      });
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確定重設`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 全部重設`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 全部重設`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = {
+        activeStage: 1,
+        wsScale: 1,
+        revealedIds: [],
+        aliasChoices: {},
+        sortedMap: {},
+        selectedSortId: null,
+        historyFilter: `all`,
+        openThinks: []
+      };
+      syncAllBlanksFromState();
+      applyAliasChoicesUI();
+      renderSortGame();
+      filterHistories(`all`);
+      applyZoomUI();
+      switchStage(1);
+      document.querySelectorAll('.think-answer').forEach(function(el) {
+        el.classList.remove('open');
+        const card = el.closest('.think-card');
+        if (card) {
+          const b = card.querySelector('button');
+          if (b) b.textContent = `揭曉參考思路`;
+        }
+      });
+      document.querySelectorAll('.poll-result').forEach(function(el) {
+        el.classList.remove('visible');
+      });
+      saveState();
+    }
+
+    async function initApp() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.activeStage === 'number') appState.activeStage = saved.activeStage;
+            if (typeof saved.wsScale === 'number') appState.wsScale = saved.wsScale;
+            if (Array.isArray(saved.revealedIds)) appState.revealedIds = saved.revealedIds;
+            if (saved.aliasChoices && typeof saved.aliasChoices === 'object') appState.aliasChoices = saved.aliasChoices;
+            if (saved.sortedMap && typeof saved.sortedMap === 'object') appState.sortedMap = saved.sortedMap;
+            if (typeof saved.historyFilter === 'string') appState.historyFilter = saved.historyFilter;
+            if (Array.isArray(saved.openThinks)) appState.openThinks = saved.openThinks;
+          }
+        } catch (e) {
+          // Ignore load failure and proceed with defaults
+        }
+      }
+
+      syncAllBlanksFromState();
+      applyZoomUI();
+      applyAliasChoicesUI();
+      renderSortGame();
+      filterHistories(appState.historyFilter);
+      applyOpenThinksUI();
+      switchStage(appState.activeStage);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
